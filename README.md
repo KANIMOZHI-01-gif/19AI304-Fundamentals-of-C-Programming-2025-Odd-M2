@@ -56,7 +56,62 @@
 ### Step 11:
   Stop
 # Program:
+#include <stdio.h>
+#include <math.h>
+
+#define EPSILON 1e-6
+
+int main() {
+    double m1, m2, m3, average;
+    char grade;
+
+    // 1. Read marks for three subjects
+    printf("Enter marks for three subjects (0 to 100): ");
+    if (scanf("%lf %lf %lf", &m1, &m2, &m3) != 3) {
+        printf("Error: Invalid input. Please enter numeric values.\n");
+        return 1;
+    }
+
+    // 2. Validate that marks fall within 0 to 100 (using EPSILON tolerance)
+    if (m1 < -EPSILON || m1 > 100.0 + EPSILON ||
+        m2 < -EPSILON || m2 > 100.0 + EPSILON ||
+        m3 < -EPSILON || m3 > 100.0 + EPSILON) {
+        printf("Error: Marks must be between 0 and 100.\n");
+        return 1;
+    }
+
+    // 3. Calculate the average
+    average = (m1 + m2 + m3) / 3.0;
+
+    // 4. Determine grade using nested if-else with safe floating-point comparison
+    if (average >= 60.0 - EPSILON) {
+        if (average >= 80.0 - EPSILON) {
+            if (average >= 90.0 - EPSILON) {
+                grade = 'A';
+            } else {
+                grade = 'B';
+            }
+        } else {
+            if (average >= 70.0 - EPSILON) {
+                grade = 'C';
+            } else {
+                grade = 'D';
+            }
+        }
+    } else {
+        grade = 'F';
+    }
+
+    // 5. Display the results
+    printf("Average Marks: %.2f\n", average);
+    printf("Grade: %c\n", grade);
+
+    return 0;
+}
+
 # Output:
+<img width="1792" height="931" alt="image" src="https://github.com/user-attachments/assets/901033c2-c201-4aa4-a24f-e62f0e4c0a18" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -88,7 +143,23 @@ Thus, the program was implemented and executed successfully, and the required ou
   Stop
 
 # Program:
+#include <stdio.h>
+
+int main() {
+    int number = 15;
+
+    printf("Multiplication Table of %d:\n", number);
+
+    for (int i = 1; i <= 10; i++) {
+        printf("%d x %2d = %d\n", number, i, number * i);
+    }
+
+    return 0;
+}
+
 # Output:
+<img width="1367" height="725" alt="image" src="https://github.com/user-attachments/assets/07e50197-a330-4be6-a302-fe2193360447" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -131,7 +202,48 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7:   
   Stop
 # Program:
+#include <stdio.h>
+#include <stdbool.h>
+
+int main() {
+    int num;
+    int i = 2;
+    bool isPrime = true;
+
+    // 1. Read input from the user
+    printf("Enter a positive integer: ");
+    if (scanf("%d", &num) != 1) {
+        printf("Error: Invalid input. Please enter an integer.\n");
+        return 1;
+    }
+
+    // 2. Numbers less than or equal to 1 are not prime
+    if (num <= 1) {
+        isPrime = false;
+    } else {
+        // 3. Check divisibility up to sqrt(num) using a while loop
+        while (i * i <= num) {
+            if (num % i == 0) {
+                isPrime = false;
+                break; // Exit early once a factor is found
+            }
+            i++;
+        }
+    }
+
+    // 4. Display the result
+    if (isPrime) {
+        printf("%d is a prime number.\n", num);
+    } else {
+        printf("%d is not a prime number.\n", num);
+    }
+
+    return 0;
+}
+
 # Output:
+<img width="1247" height="680" alt="image" src="https://github.com/user-attachments/assets/c01ecac2-f745-45f5-9ef4-e9bfb53d20db" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -179,7 +291,33 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:   
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int n;
+
+    // 1. Read the number of rows
+    printf("Enter the number of rows (n): ");
+    if (scanf("%d", &n) != 1 || n <= 0) {
+        printf("Error: Please enter a positive integer.\n");
+        return 1;
+    }
+
+    // 2. Outer loop controls the rows
+    for (int i = 1; i <= n; i++) {
+        // 3. Inner loop prints numbers from 1 up to the current row number
+        for (int j = 1; j <= i; j++) {
+            printf("%d ", j);
+        }
+        printf("\n"); // Move to the next line after each row
+    }
+
+    return 0;
+}
+
 # Output:
+<img width="1292" height="672" alt="image" src="https://github.com/user-attachments/assets/b9ff02ac-08a6-4e1d-88e5-2c8043560ddd" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -232,6 +370,46 @@ Thus, the program was implemented and executed successfully, and the required ou
   Decrease i by 1 and go back to Step 6.
 ### Step 8:
   Stop
+  #include <stdio.h>
+
+int main() {
+    int start_row;
+
+    // 1. Read the starting row value (1 to 7)
+    printf("Enter the starting row value (1 to 7): ");
+    if (scanf("%d", &start_row) != 1 || start_row < 1 || start_row > 7) {
+        printf("Error: Please enter an integer between 1 and 7.\n");
+        return 1;
+    }
+
+    // 2. Outer loop iterates from start_row up to 7
+    for (int i = start_row; i <= 7; i++) {
+        
+        // Leading spaces for symmetric pyramid alignment
+        for (int s = 1; s < i; s++) {
+            printf("  ");
+        }
+
+        // Left side: increasing sequence from row value (i) up to 7
+        for (int j = i; j <= 7; j++) {
+            printf("%d ", j);
+        }
+
+        // Center element: 0
+        printf("0 ");
+
+        // Right side: decreasing sequence from 7 back down to row value (i)
+        for (int j = 7; j >= i; j--) {
+            printf("%d ", j);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+<img width="1332" height="672" alt="image" src="https://github.com/user-attachments/assets/cdfc51e9-a077-4148-a155-74f888299ebc" />
+
 # Result:
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
